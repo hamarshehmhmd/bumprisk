@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
+        os: [ubuntu-24.04]
         python: ["3.9", "3.11", "3.13"]
         include:
           - os: macos-latest
@@ -32,7 +32,7 @@ jobs:
         env: {BUMPRISK_LIVE: "1"}
       - name: real example must fail the build
         run: |
-          set +e; bumprisk compare examples/npm/old/package-lock.json examples/npm/new/package-lock.json; rc=$?; set -e
+          set +e; bumprisk compare examples/npm/old/package-lock.fixture.json examples/npm/new/package-lock.fixture.json --as package-lock.json; rc=$?; set -e
           test $rc -eq 1
 
   action:
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./
         with:
-          args: compare examples/npm/old/package-lock.json examples/npm/new/package-lock.json
+          args: compare examples/npm/old/package-lock.fixture.json examples/npm/new/package-lock.fixture.json --as package-lock.json
           fail-on: never
       - name: untrusted inputs must not run in the shell
         continue-on-error: true
