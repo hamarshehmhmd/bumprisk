@@ -345,5 +345,5 @@ def test_ci_checks_untrusted_action_inputs():
         text = fh.read()
     assert "uses: ./" in text
     assert "bumprisk-pwned" in text
-    assert 'args: compare examples/npm/old/package-lock.json examples/npm/new/package-lock.json' in text
+    assert 'args: compare examples/npm/old/package-lock.fixture.json examples/npm/new/package-lock.fixture.json --as package-lock.json' in text
     assert "action input was executed by the shell" in text
